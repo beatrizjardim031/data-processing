@@ -8,14 +8,15 @@ public class Program {
 
     public static void main(String[] args) {
         List<VideoGame> videoGames = new ArrayList<>();
-        videoGames.add((new VideoGame("FIFA", "sports", 1.6)));
-        videoGames.add((new VideoGame("The Last Of Us", "horror", 10.0)));
-        videoGames.add((new VideoGame("Life Is Strange", "drama", 10.0)));
-        videoGames.add((new VideoGame("Life Is Strange: Before The Storm", "drama", 10.0)));
-        videoGames.add((new VideoGame("Undertale", "RPG", 10.0)));
-        videoGames.add((new VideoGame("Deltarune", "RPG", 10.0)));
-        videoGames.add((new VideoGame("Until Dawn", "horror", 9.8)));
-        videoGames.add((new VideoGame("Stardew Valley", "RPG", 10.0)));
+
+        videoGames.add((new VideoGame("FIFA", "sports", 1993, 1.6)));
+        videoGames.add((new VideoGame("The Last Of Us", "horror", 2013, 10.0)));
+        videoGames.add((new VideoGame("Life Is Strange", "drama", 2015,10.0)));
+        videoGames.add((new VideoGame("Life Is Strange: Before The Storm", "drama", 2017, 10.0)));
+        videoGames.add((new VideoGame("Undertale", "RPG", 2015, 10.0)));
+        videoGames.add((new VideoGame("Deltarune", "RPG", 2018, 10.0)));
+        videoGames.add((new VideoGame("Until Dawn", "horror", 2015, 9.8)));
+        videoGames.add((new VideoGame("Stardew Valley", "RPG", 2016, 10.0)));
 
         System.out.print("What game do you want to play? ");
         String userChoice = input.nextLine();
@@ -28,10 +29,14 @@ public class Program {
             results.forEach(System.out::println);
         }
 
-        System.out.println("The highest rate for a Video Game is: " + getHighestRating(videoGames));
+        System.out.println("\nThe highest rate for a Video Game is: " + getHighestRating(videoGames) + "\n");
 
         System.out.println("The games rated more than 8.0 are: ");
         getEightRate(videoGames);
+
+        System.out.println("\nThis is the oldest game release date from the list: " + getSmallestYear(videoGames));
+
+        System.out.println("\nThis is the newest game release date from the list: " + getLargestYear(videoGames)+ "\n");
 
     }
 
@@ -49,6 +54,13 @@ public class Program {
         return videoGames.stream()
                 .filter(videoGame -> videoGame.getTitle().equalsIgnoreCase(userChoice))
                 .collect(Collectors.toList());
+    }
 
+    public static int getSmallestYear(List<VideoGame> videoGames) {
+        return videoGames.stream().mapToInt(VideoGame :: getReleaseYear).min().orElse(0);
+    }
+
+    public static int getLargestYear(List<VideoGame> videoGames) {
+        return videoGames.stream().mapToInt(VideoGame :: getReleaseYear).max().orElse(0);
     }
 }
